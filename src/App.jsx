@@ -1,0 +1,176 @@
+import React from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Outlet,
+  useLocation,
+  Link
+} from "react-router-dom";
+
+// --- LAYOUTS ---
+import Header from "./components/layout/Header";
+import Footer from "./components/layout/Footer";
+
+// --- PAGES: MAIN ---
+import Home from "./pages/Home";
+import Contact from "./pages/Contact";
+import Login from "./pages/auth/Login";
+import Register from "./pages/auth/Register"; // Import Register
+import ScienceNews from "./pages/ScienceNews";
+import EditorialCommunity from "./pages/EditorialCommunity";
+
+// --- PAGES: JOURNALS ---
+import Journals from "./pages/Journals";
+import JournalDetail from "./pages/journals/JournalDetail";
+import JournalAbout from "./pages/journals/JournalAbout";
+
+// --- PAGES: ARTICLES ---
+import Articles from "./pages/Articles";
+import ArticleDetail from "./pages/articles/ArticleDetail";
+
+// --- PAGES: ABOUT US ---
+import Mission from "./pages/about/Mission";
+import History from "./pages/about/History";
+import Leadership from "./pages/about/Leadership";
+import Awards from "./pages/about/Awards";
+
+// --- PAGES: RESEARCH ---
+import ResearchLanding from "./pages/research/ResearchLanding";
+import ResearchTopicsPage from "./pages/research/ResearchTopicsPage";
+import BeEditorPage from "./pages/research/BeEditorPage";
+import HowItWorksPage from "./pages/research/HowItWorksPage";
+import BenefitsPage from "./pages/research/BenefitsPage";
+
+// --- PAGES: PUBLISHING ---
+import HowWePublish from "./pages/publishing/HowWePublish";
+import OpenAccess from "./pages/publishing/OpenAccess";
+import PublishingFeesPage from "./pages/publishing/PublishingFeesPage";
+import AuthorGuidelines from "./pages/publishing/AuthorGuidelines";
+import WhySubmitPage from "./pages/publishing/WhySubmitPage";
+import PeerReview from "./pages/publishing/PeerReview";
+import SubmissionChecklistPage from "./pages/publishing/SubmissionChecklistPage"; // Import SubmissionChecklistPage
+
+// --- PAGES: SERVICES ---
+import InstitutionalPartners from "./pages/services/InstitutionalPartners";
+import Collaborators from "./pages/services/Collaborators";
+
+// --- UTILITIES ---
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  React.useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [pathname]);
+  return null;
+}
+
+function Layout() {
+  return (
+    <div className="min-h-screen flex flex-col bg-white text-gray-900">
+      <Header />
+      <ScrollToTop />
+      <main className="flex-1">
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function NotFound() {
+  return (
+    <div className="flex flex-col items-center justify-center py-24 text-center">
+      <h1 className="text-6xl font-bold text-gray-200 mb-4">404</h1>
+      <h2 className="text-2xl font-semibold text-gray-800 mb-2">Page not found</h2>
+      <p className="text-gray-600 mb-8">The page you are looking for doesn't exist or has been moved.</p>
+      <Link to="/" className="bg-blue-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-blue-700 transition">
+        Go Home
+      </Link>
+    </div>
+  );
+}
+
+// Placeholder for services not yet fully built
+const ServicesPlaceholder = ({ title }) => (
+  <div className="py-20 text-center">
+    <h1 className="text-3xl font-bold text-gray-400">{title}</h1>
+    <p className="text-gray-500 mt-2">This page is under construction.</p>
+  </div>
+);
+
+export default function App() {
+  // Handle GitHub Pages or sub-folder deployment if necessary
+  const basename = import.meta?.env?.BASE_URL || "/";
+
+  return (
+    <BrowserRouter basename={basename}>
+      <Routes>
+        <Route element={<Layout />}>
+          
+          {/* 1. Core Pages */}
+          <Route index element={<Home />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="login" element={<Login />} />
+          <Route path="register" element={<Register />} /> 
+          <Route path="science-news" element={<ScienceNews />} />
+          <Route path="editorial-community" element={<EditorialCommunity />} />
+
+          {/* 2. Journals Structure */}
+          <Route path="journals">
+            <Route index element={<Journals />} />
+            <Route path=":id" element={<JournalDetail />} />
+            <Route path=":id/about" element={<JournalAbout />} />
+          </Route>
+
+          {/* 3. Articles Structure */}
+          <Route path="articles" element={<Articles />} />
+          <Route path="articles/:id" element={<ArticleDetail />} />
+
+          {/* 4. About Us Section */}
+          <Route path="about-us">
+            <Route path="mission" element={<Mission />} />
+            <Route path="history" element={<History />} />
+            <Route path="leadership" element={<Leadership />} />
+            <Route path="awards" element={<Awards />} />
+          </Route>
+
+          {/* 5. Research Topics Section */}
+          <Route path="research">
+            <Route index element={<ResearchLanding />} />
+            <Route path="topics" element={<ResearchTopicsPage />} />
+            <Route path="be-a-topic-editor" element={<BeEditorPage />} />
+            <Route path="how-research-topics-work" element={<HowItWorksPage />} />
+            <Route path="benefits" element={<BenefitsPage />} />
+          </Route>
+
+          {/* 6. Publishing Section */}
+          <Route path="publishing">
+            <Route path="how-we-publish" element={<HowWePublish />} />
+            <Route path="open-access" element={<OpenAccess />} />
+            <Route path="fee-policy" element={<PublishingFeesPage />} />
+            <Route path="author-guidelines" element={<AuthorGuidelines />} />
+            {/* Mapping editor guidelines to author guidelines for now */}
+            <Route path="editor-guidelines" element={<AuthorGuidelines />} />
+            <Route path="why-submit" element={<WhySubmitPage />} />
+            <Route path="peer-review" element={<PeerReview />} />
+            <Route path="submission-checklist" element={<SubmissionChecklistPage />} />
+            <Route path="author-services" element={<WhySubmitPage />} />
+            <Route path="research-integrity" element={<HowWePublish />} />
+          </Route>
+
+          {/* 7. Services */}
+          <Route path="services">
+            <Route path="institutional-partnerships" element={<InstitutionalPartners />} />
+            <Route path="collaborators" element={<Collaborators />} />
+            <Route path="societies" element={<ServicesPlaceholder title="Societies" />} />
+            <Route path="consortia" element={<ServicesPlaceholder title="National Consortia" />} />
+          </Route>
+
+          {/* 404 */}
+          <Route path="*" element={<NotFound />} />
+          
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
