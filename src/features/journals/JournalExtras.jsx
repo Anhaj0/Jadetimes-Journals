@@ -1,17 +1,18 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 export const GuidelineCards = ({ cards }) => (
   <section className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
     {cards.map((c, i) => (
-      <div key={i} className="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
+      <Link key={i} to={c.to || "#"} className="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col group">
         <div className="h-32 w-full bg-gray-100 relative">
-          {c.img && <img src={c.img} alt="" className="w-full h-full object-cover" />}
+          {c.img && <img src={c.img} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />}
         </div>
         <div className="p-5 flex flex-col flex-grow">
-          <h4 className="font-semibold text-gray-900 mb-3 text-base">{c.title}</h4>
+          <h4 className="font-semibold text-gray-900 mb-3 text-base group-hover:text-blue-600 transition-colors">{c.title}</h4>
           <p className="text-sm text-gray-600 leading-relaxed">{c.body}</p>
         </div>
-      </div>
+      </Link>
     ))}
   </section>
 );

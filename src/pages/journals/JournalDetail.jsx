@@ -17,6 +17,12 @@ import imgPeerReview from "../../assets/images/collab_publishing_partnerships.pn
 import imgFees from "../../assets/images/awards-stevie.jpg";
 import imgTopics from "../../assets/images/card_topics.png";
 
+// Editor Images (using available assets as placeholders for real people)
+import imgEditor1 from "../../assets/images/news_antarctic_anchors.png";
+import imgEditor2 from "../../assets/images/news_fossil_wombat.png";
+import imgEditor3 from "../../assets/images/news_hawk_traffic.png";
+import imgEditor4 from "../../assets/images/news_statins_sepsis.png";
+
 export default function JournalDetail() {
   const { id } = useParams();
   const journal = useMemo(() => JOURNALS.find((j) => j.id === id) ?? null, [id]);
@@ -33,11 +39,11 @@ export default function JournalDetail() {
   }
 
   const guidelineCards = [
-    { title: "Submit your research", body: "Start your submission and get more impact for your research by publishing with us.", img: imgSubmit },
-    { title: "Author guidelines", body: "Ready to publish? Check out our author guidelines for everything you need to know about submission.", img: imgAuthor },
-    { title: "Editor guidelines", body: "Reviewing a manuscript? See our editorial guidelines for everything you need to know about Frontiers’ peer review process.", img: imgEditor },
-    { title: "Peer review", body: "Our efficient and rigorous peer review means you’ll get a decision on your manuscript in just 77 days.", img: imgPeerReview },
-    { title: "Publishing fees", body: "Article processing charges (APCs) apply to articles that are accepted for publication by our external editors.", img: imgFees },
+    { title: "Submit your research", body: "Start your submission and get more impact for your research by publishing with us.", img: imgSubmit, to: "/publishing/why-submit" },
+    { title: "Author guidelines", body: "Ready to publish? Check out our author guidelines for everything you need to know about submission.", img: imgAuthor, to: "/publishing/author-guidelines" },
+    { title: "Editor guidelines", body: "Reviewing a manuscript? See our editorial guidelines for everything you need to know about Frontiers’ peer review process.", img: imgEditor, to: "/publishing/editor-guidelines" },
+    { title: "Peer review", body: "Our efficient and rigorous peer review means you’ll get a decision on your manuscript in just 77 days.", img: imgPeerReview, to: "/publishing/peer-review" },
+    { title: "Publishing fees", body: "Article processing charges (APCs) apply to articles that are accepted for publication by our external editors.", img: imgFees, to: "/publishing/fee-policy" },
   ];
 
   // Placeholder data for sections
@@ -88,7 +94,7 @@ export default function JournalDetail() {
           org2: "Boulder, United States",
           role1: "Field Chief Editor",
           role2: "Frontiers in Acoustics",
-          img: "https://placehold.co/100x100/E2E8F0/94A3B8?text=MR"
+          img: imgEditor1
         },
         {
           name: "Noureddine Atalla",
@@ -96,7 +102,7 @@ export default function JournalDetail() {
           org2: "Sherbrooke, Canada",
           role1: "Specialty Chief Editor",
           role2: "Acoustic Materials, Noise Control and Sound Perception",
-          img: "https://placehold.co/100x100/E2E8F0/94A3B8?text=NA"
+          img: imgEditor2
         },
         {
           name: "James Friend",
@@ -104,7 +110,7 @@ export default function JournalDetail() {
           org2: "La Jolla, United States",
           role1: "Specialty Chief Editor",
           role2: "Acoustofluidics",
-          img: "https://placehold.co/100x100/E2E8F0/94A3B8?text=JF"
+          img: imgEditor3
         },
         {
           name: "Yun Jing",
@@ -112,7 +118,7 @@ export default function JournalDetail() {
           org2: "University Park, United States",
           role1: "Specialty Chief Editor",
           role2: "Ultrasound Technologies",
-          img: "https://placehold.co/100x100/E2E8F0/94A3B8?text=YJ"
+          img: imgEditor4
         }
       ]} />
       <ArticlesSection tabs={articlesTabs} />
