@@ -50,6 +50,7 @@ export default function JournalDetail() {
   const articlesTabs = {
     recent: [
       {
+        id: "1",
         tag: "ORIGINAL RESEARCH",
         dateLabel: "Published on 02 Sep 2025",
         title: "Enhancing tumoricidal effects of radiation therapy",
@@ -64,6 +65,7 @@ export default function JournalDetail() {
   const topicsTabs = {
     recent: [
       {
+        id: "1",
         status: "SUBMISSION OPEN",
         title: "Novel Approaches in Biomedical Ultrasound Imaging",
         lead: "Jingfei Liu · Chengzhi Shi",
@@ -121,8 +123,8 @@ export default function JournalDetail() {
           img: imgEditor4
         }
       ]} />
-      <ArticlesSection tabs={articlesTabs} />
-      <TopicsSection tabs={topicsTabs} />
+      <ArticlesSection tabs={articlesTabs} seeAllTo="/articles" />
+      <TopicsSection tabs={topicsTabs} seeAllTo="/research/topics" />
       <Volumes volumes={[
         { label: "Volume 3 - 2025" },
         { label: "Volume 2 - 2024" },

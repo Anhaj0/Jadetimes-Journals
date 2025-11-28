@@ -11,12 +11,13 @@ import {
 // --- LAYOUTS ---
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
+import LegalLayout from "./components/layout/LegalLayout";
 
 // --- PAGES: MAIN ---
 import Home from "./pages/Home";
 import Contact from "./pages/Contact";
 import Login from "./pages/auth/Login";
-import Register from "./pages/auth/Register"; // Import Register
+import Register from "./pages/auth/Register";
 import ScienceNews from "./pages/ScienceNews";
 import EditorialCommunity from "./pages/EditorialCommunity";
 
@@ -49,11 +50,15 @@ import PublishingFeesPage from "./pages/publishing/PublishingFeesPage";
 import AuthorGuidelines from "./pages/publishing/AuthorGuidelines";
 import WhySubmitPage from "./pages/publishing/WhySubmitPage";
 import PeerReview from "./pages/publishing/PeerReview";
-import SubmissionChecklistPage from "./pages/publishing/SubmissionChecklistPage"; // Import SubmissionChecklistPage
+import SubmissionChecklistPage from "./pages/publishing/SubmissionChecklistPage";
 
 // --- PAGES: SERVICES ---
 import InstitutionalPartners from "./pages/services/InstitutionalPartners";
 import Collaborators from "./pages/services/Collaborators";
+
+// --- PAGES: LEGAL ---
+import PrivacyPolicy from "./pages/legal/PrivacyPolicy";
+import TermsConditions from "./pages/legal/TermsConditions";
 
 // --- UTILITIES ---
 function ScrollToTop() {
@@ -106,14 +111,20 @@ export default function App() {
     <BrowserRouter basename={basename}>
       <Routes>
         <Route element={<Layout />}>
-          
+
           {/* 1. Core Pages */}
           <Route index element={<Home />} />
           <Route path="contact" element={<Contact />} />
           <Route path="login" element={<Login />} />
-          <Route path="register" element={<Register />} /> 
+          <Route path="register" element={<Register />} />
           <Route path="science-news" element={<ScienceNews />} />
           <Route path="editorial-community" element={<EditorialCommunity />} />
+
+          {/* Legal Pages */}
+          <Route element={<LegalLayout />}>
+            <Route path="privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="terms-conditions" element={<TermsConditions />} />
+          </Route>
 
           {/* 2. Journals Structure */}
           <Route path="journals">
@@ -168,7 +179,7 @@ export default function App() {
 
           {/* 404 */}
           <Route path="*" element={<NotFound />} />
-          
+
         </Route>
       </Routes>
     </BrowserRouter>
