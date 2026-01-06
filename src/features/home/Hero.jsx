@@ -1,5 +1,5 @@
 import React from "react";
-import heroImg from "../../assets/images/hero.jpg";
+import heroImg from "../../assets/images/hero.webp";
 
 /**
  * Hero component for the homepage.

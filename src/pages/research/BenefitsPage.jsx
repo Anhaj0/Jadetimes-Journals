@@ -1,6 +1,6 @@
-import React from "react";
-import { ResearchBenefits } from "../../features/research/ResearchComponents";
+import React from 'react';
+import WorkInProgress from '../../components/WorkInProgress';
 
 export default function BenefitsPage() {
-  return <ResearchBenefits />;
+  return <WorkInProgress title="Benefits" />;
 }

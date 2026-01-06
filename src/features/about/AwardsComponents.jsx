@@ -1,5 +1,5 @@
 import React from "react";
-import fallbackImg from "../../assets/images/awards-vaud.jpg";
+import fallbackImg from "../../assets/images/awards-vaud.webp";
 
 // --- REUSABLE TITLE COMPONENT ---
 export const AwardsTitle = () => (

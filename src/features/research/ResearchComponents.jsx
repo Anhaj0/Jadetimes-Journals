@@ -1,11 +1,11 @@
 import React from "react";
-import logoBlack from "../../assets/images/JadetimesLogoBlack.png";
-import newsTech from "../../assets/images/news_tech_2025.png";
-import newsMicro from "../../assets/images/news_microbial_map.png";
-import heroImg from "../../assets/images/hero.jpg";
-import award1 from "../../assets/images/awards-stevie.jpg";
-import award2 from "../../assets/images/awards-alpsp.jpg";
-import award3 from "../../assets/images/awards-linkedin.jpg";
+import logoBlack from "../../assets/images/JadetimesLogoBlack.webp";
+import newsTech from "../../assets/images/news_tech_2025.webp";
+import newsMicro from "../../assets/images/news_microbial_map.webp";
+import heroImg from "../../assets/images/hero.webp";
+import award1 from "../../assets/images/awards-stevie.webp";
+import award2 from "../../assets/images/awards-alpsp.webp";
+
 
 export const BeATopicEditor = () => {
   const bullets = [

@@ -1,8 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import imgAntarctic from "../../assets/images/news_antarctic_anchors.png";
-import imgFossil from "../../assets/images/news_fossil_wombat.png";
-import imgHawk from "../../assets/images/news_hawk_traffic.png";
+import imgAntarctic from "../../assets/images/news_antarctic_anchors.webp";
+import imgFossil from "../../assets/images/news_fossil_wombat.webp";
+import imgHawk from "../../assets/images/news_hawk_traffic.webp";
 
 // Using placeholder for now to avoid crash
 const FeaturedImg = imgAntarctic;

@@ -1,8 +1,8 @@
-import thumb1 from "../../assets/images/news_antarctic_anchors.png";
-import thumb2 from "../../assets/images/news_fossil_wombat.png";
-import thumb3 from "../../assets/images/news_hawk_traffic.png";
-import thumb4 from "../../assets/images/news_statins_sepsis.png";
-import impactCardImgFixed from "../../assets/images/hero.jpg";
+import thumb1 from "../../assets/images/news_antarctic_anchors.webp";
+import thumb2 from "../../assets/images/news_fossil_wombat.webp";
+import thumb3 from "../../assets/images/news_hawk_traffic.webp";
+import thumb4 from "../../assets/images/news_statins_sepsis.webp";
+import impactCardImgFixed from "../../assets/images/hero.webp";
 
 // --- MOCK IMAGES FOR THUMBNAILS AND AVATARS ---
 // (In a real app, these would come from your assets or a CMS)

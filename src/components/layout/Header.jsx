@@ -4,13 +4,15 @@ import {
   ChevronDownIcon,
   SearchIcon,
   UserIcon,
+  MenuIcon,
+  XIcon,
 } from "../ui/Icons";
 import { FaFacebookF, FaLinkedinIn, FaInstagram, FaYoutube } from "react-icons/fa6";
 import { JOURNALS } from "../../data/journals";
 
 // Logos
-import logoWhite from "../../assets/images/JadetimesLogoWhite.png";
-import logoBlack from "../../assets/images/JadetimesLogoBlack.png";
+import logoWhite from "../../assets/images/JadetimesLogoWhite.webp";
+import logoBlack from "../../assets/images/JadetimesLogoBlack.webp";
 
 /* ------------------------------ Mega menu data ----------------------------- */
 const MEGA_LINKS = [
@@ -19,20 +21,6 @@ const MEGA_LINKS = [
     links: [
       { label: "Mission and values", to: "/about-us/mission" },
       { label: "History", to: "/about-us/history" },
-      { label: "Leadership", to: "/about-us/leadership" },
-      { label: "Awards", to: "/about-us/awards" },
-    ],
-  },
-  {
-    heading: "Impact and progress",
-    links: [
-      { label: "Jadetimes Journals’ impact", to: "/about-us/awards", disabled: false },
-      { label: "Our annual reports", to: "/about-us/history", disabled: false },
-    ],
-  },
-  {
-    heading: "Publishing model",
-    links: [
       { label: "Why submit?", to: "/publishing/why-submit" },
       { label: "How we publish", to: "/publishing/how-we-publish" },
       { label: "Open access", to: "/publishing/open-access" },
@@ -75,11 +63,11 @@ const ABOUT_JOURNAL_LINKS = [
     links: [
       { label: "Field chief editors", to: "/editorial-community" },
       { label: "Mission & scope", to: "/about-us/mission" },
-      { label: "Facts", to: "/about-us/history" },
-      { label: "Journal sections", to: "/journals" },
+      { label: "Facts", to: "/publishing/facts" },
+      { label: "Research Integrity", to: "/publishing/research-integrity" },
       { label: "Open access statement", to: "/publishing/open-access" },
-      { label: "Copyright statement", to: "/publishing/open-access" },
-      { label: "Quality", to: "/publishing/research-integrity" },
+      { label: "Copyright statement", to: "/publishing/copyright-statement" },
+      { label: "Quality", to: "/publishing/quality" },
     ],
   },
   {
@@ -99,46 +87,88 @@ const ABOUT_JOURNAL_LINKS = [
 const HOME_SOLID_Y = 80;
 
 export default function Header() {
-  const [openMega, setOpenMega] = useState(false);
-  const [openMenu, setOpenMenu] = useState(null);
+  const [activeMenu, setActiveMenu] = useState(null); // 'mega' | 'journal-about' | null
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolledY, setScrolledY] = useState(0);
 
   const [mainH, setMainH] = useState(64);
   const [subH, setSubH] = useState(0);
   const [stickyH, setStickyH] = useState(0);
+
   const mainRef = useRef(null);
   const subRef = useRef(null);
   const stickyRef = useRef(null);
+  const megaMenuRef = useRef(null);
+  const submenuRef = useRef(null);
 
   const location = useLocation();
   const isHome = !!useMatch({ path: "/", end: true });
 
-  const onJournalDetail = !!useMatch("/journals/:id/*");
+  const matchedJournal = useMatch("/journals/:id/*");
+  const matchedUniversal = useMatch("/journal-of-universal-studies/*");
+  const matchedPublishing = useMatch("/publishing/*");
+  const matchedAbout = useMatch("/about-us/*");
+  const matchedEditorial = useMatch("/editorial-community");
+
+  const currentJournalId = useMemo(() => {
+    if (matchedUniversal) return "journal-of-universal-studies";
+    if (matchedJournal?.params?.id) return matchedJournal.params.id;
+    if (matchedPublishing || matchedAbout || matchedEditorial) return "journal-of-universal-studies";
+    return null;
+  }, [matchedJournal, matchedUniversal, matchedPublishing, matchedAbout, matchedEditorial]);
+
+  const onJournalDetail = !!currentJournalId;
   const onArticleDetail = !!useMatch("/articles/:id");
   const onScienceNews = !!useMatch("/science-news");
   const isDetail = onJournalDetail || onArticleDetail || onScienceNews;
 
+  // Reset menus on route change
   useEffect(() => {
-    setOpenMega(false);
-    setOpenMenu(null);
+    setActiveMenu(null);
+    setMobileMenuOpen(false);
   }, [location.pathname]);
 
+  // Click Outside Behavior
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      // Don't close if clicking inside the main header or sub header (where buttons are)
+      // or inside the open menus themselves
+      const clickedInsideMain = mainRef.current && mainRef.current.contains(event.target);
+      const clickedInsideSub = subRef.current && subRef.current.contains(event.target);
+      const clickedInsideStickySub = stickyRef.current && stickyRef.current.contains(event.target);
+      const clickedInsideMega = megaMenuRef.current && megaMenuRef.current.contains(event.target);
+      const clickedInsideSubmenu = submenuRef.current && submenuRef.current.contains(event.target);
+
+      if (!clickedInsideMain && !clickedInsideSub && !clickedInsideStickySub && !clickedInsideMega && !clickedInsideSubmenu) {
+        setActiveMenu(null);
+      }
+    };
+
+    if (activeMenu) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [activeMenu]);
+
+  // Scroll Handling
   useEffect(() => {
     const onScroll = () => {
       const newY = window.scrollY || 0;
-      if (openMega && newY > scrolledY) {
-        setOpenMega(false);
-      }
-      if (openMenu && newY > scrolledY) {
-        setOpenMenu(null);
-      }
       setScrolledY(newY);
+      // Optional: Close menus on scroll if desired, but user asked specifically for Click Outside.
+      // Keeping it loose for now to allow scrolling while menu is open if needed, 
+      // or we can strictly close it. Standard mega menus often stay open. 
+      // Let's NOT close on scroll to strictly follow "Click Outside" imperative, 
+      // unless it creates layout issues.
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [scrolledY, openMega, openMenu]);
+  }, []);
 
+  // Measurement
   useEffect(() => {
     const measure = () => {
       setMainH(mainRef.current?.offsetHeight || 64);
@@ -160,8 +190,7 @@ export default function Header() {
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === "Escape") {
-        setOpenMega(false);
-        setOpenMenu(null);
+        setActiveMenu(null);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -252,25 +281,30 @@ export default function Header() {
   }
 
   const logoSrc = overlayMode ? logoWhite : logoBlack;
-  const matchedJournal = useMatch("/journals/:id/*");
 
   const journalTitle = useMemo(() => {
-    if (onJournalDetail && matchedJournal?.params?.id) {
-      const j = JOURNALS?.find((x) => x.id === matchedJournal.params.id);
+    if (onJournalDetail && currentJournalId) {
+      const j = Array.isArray(JOURNALS) ? JOURNALS.find((x) => x.id === currentJournalId) : null;
       return j?.title || "Journal";
     }
     if (onArticleDetail) return "Article";
     if (onScienceNews) return "Science News";
     return "";
-  }, [onJournalDetail, onArticleDetail, onScienceNews, matchedJournal]);
+  }, [onJournalDetail, onArticleDetail, onScienceNews, currentJournalId]);
+
+  const journalHomeLink = useMemo(() => {
+    if (currentJournalId === "journal-of-universal-studies") return "/journal-of-universal-studies";
+    if (currentJournalId) return `/journals/${currentJournalId}`;
+    return "/";
+  }, [currentJournalId]);
 
   const navLinkClass = (extra = "") =>
     (overlayMode ? "hover:text-gray-200 " : "hover:text-blue-600 ") + extra;
 
   const SubHeaderActions = () => (
     <div className="flex items-center gap-4">
-      <Link to="/publishing/why-submit" className="border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-4 py-2 rounded-full text-sm font-semibold transition-colors">
-        Submit your research
+      <Link to="/publishing/why-submit" className="hidden sm:inline-flex border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-semibold transition-colors whitespace-nowrap">
+        <span>Submit your research</span>
       </Link>
       <NavLink
         to="/journals"
@@ -291,20 +325,28 @@ export default function Header() {
     <nav className="hidden xl:flex items-center gap-8 text-sm">
       {SUBNAV.map((item) => {
         let href = item.to;
-        if (item.label === "About journal" && matchedJournal?.params?.id) {
-          href = `/journals/${matchedJournal.params.id}/about`;
+        // Dynamic link resolution
+        if (currentJournalId) {
+          const base = currentJournalId === "journal-of-universal-studies"
+            ? "/journal-of-universal-studies"
+            : `/journals/${currentJournalId}`;
+
+          if (item.label === "Articles") href = `${base}/articles`;
+          if (item.label === "Editorial board") href = `${base}/editors`;
+          if (item.label === "About journal") href = "#";
         }
 
         if (item.label === "About journal") {
           return (
             <button
               key={item.label}
-              onClick={() =>
-                setOpenMenu((prev) => (prev === "about" ? null : "about"))
-              }
+              onClick={(e) => {
+                e.stopPropagation();
+                setActiveMenu(activeMenu === "journal-about" ? null : "journal-about");
+              }}
               className={
                 "inline-flex items-center gap-1 " +
-                (openMenu === "about"
+                (activeMenu === "journal-about"
                   ? "text-blue-600"
                   : "hover:text-blue-600")
               }
@@ -330,11 +372,25 @@ export default function Header() {
 
   const JournalSubmenu = ({ isOpen, onClose, links }) => {
     const hasHeadings = typeof links[0]?.heading === "string";
+    const resolveLink = (l) => {
+      if (currentJournalId) {
+        const base = currentJournalId === "journal-of-universal-studies"
+          ? "/journal-of-universal-studies"
+          : `/journals/${currentJournalId}`;
+
+        if (l.label === "Field chief editors") return `${base}/editors`;
+        if (l.label === "Mission & scope") return `${base}/about-us/mission`;
+        if (l.label === "Journal sections") return `${base}`;
+      }
+      return l.to;
+    };
+
     return (
       <div
+        ref={submenuRef}
         aria-hidden={!isOpen}
         className={
-          "fixed left-0 right-0 z-[900] transform-gpu transition-all duration-200 " +
+          "fixed left-0 right-0 z-[2900] transform-gpu transition-all duration-200 " +
           (isOpen
             ? "opacity-100 translate-y-0 pointer-events-auto ease-out"
             : "opacity-0 -translate-y-3 pointer-events-none ease-in")
@@ -354,7 +410,7 @@ export default function Header() {
                       {col.links.map((l) => (
                         <li key={l.label}>
                           <Link
-                            to={l.to}
+                            to={resolveLink(l)}
                             onClick={onClose}
                             className="text-gray-700 hover:text-blue-600"
                           >
@@ -371,7 +427,7 @@ export default function Header() {
                 {links.map((l) => (
                   <li key={l.label}>
                     <Link
-                      to={l.to}
+                      to={resolveLink(l)}
                       onClick={onClose}
                       className="text-gray-700 hover:text-blue-600"
                     >
@@ -389,7 +445,10 @@ export default function Header() {
 
   return (
     <>
+      {/* Spacer to prevent content from jumping when header is fixed */}
       <div style={{ height: spacerHeight }} />
+
+      {/* Main Header */}
       <header
         ref={mainRef}
         className={siteHeaderClasses}
@@ -401,18 +460,20 @@ export default function Header() {
               <img
                 src={logoSrc}
                 alt="JadeTimes"
-                // Reduced logo size here
-                className="h-6 md:h-7 lg:h-8 w-auto select-none"
+                className="h-8 md:h-10 lg:h-12 w-auto select-none"
                 draggable={false}
               />
             </Link>
-            <nav className="hidden md:flex items-center gap-10 text-sm font-medium">
+            <nav className="hidden lg:flex items-center gap-10 text-sm font-medium">
               <div className="relative">
                 <button
-                  aria-expanded={openMega}
+                  aria-expanded={activeMenu === 'mega'}
                   aria-controls="about-mega"
-                  onClick={() => setOpenMega((v) => !v)}
-                  className={navLinkClass() + (openMega ? " text-blue-600" : "")}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveMenu(activeMenu === 'mega' ? null : 'mega');
+                  }}
+                  className={navLinkClass() + (activeMenu === 'mega' ? " text-blue-600" : "")}
                 >
                   <span className="inline-flex items-center gap-1">
                     About us <ChevronDownIcon />
@@ -452,22 +513,32 @@ export default function Header() {
             </nav>
           </div>
           <div className="flex items-center gap-4 text-sm font-medium">
-            <NavLink
-              to="/journals"
-              className={"flex items-center gap-1 " + navLinkClass()}
+            <div className="hidden lg:flex items-center gap-4">
+              <NavLink
+                to="/journals"
+                className={"flex items-center gap-1 " + navLinkClass()}
+              >
+                <SearchIcon /> <span>Search</span>
+              </NavLink>
+              <NavLink
+                to="/login"
+                className={"flex items-center gap-1 " + navLinkClass()}
+              >
+                <UserIcon /> <span>Login</span>
+              </NavLink>
+            </div>
+            <button
+              className="lg:hidden p-1"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open menu"
             >
-              <SearchIcon /> <span>Search</span>
-            </NavLink>
-            <NavLink
-              to="/login"
-              className={"flex items-center gap-1 " + navLinkClass()}
-            >
-              <UserIcon /> <span>Login</span>
-            </NavLink>
+              <MenuIcon />
+            </button>
           </div>
         </div>
-      </header>
+      </header >
 
+      {/* Sub Header for Journal Details */}
       {isDetail && (
         <div
           ref={subRef}
@@ -475,45 +546,58 @@ export default function Header() {
           style={{ top: subTop, transform: subTransform }}
         >
           <div className="w-full px-3 sm:px-4 md:px-6 lg:px-8">
-            <div className="h-12 flex items-center justify-between gap-4">
-              <div className="min-w-0 flex items-center gap-3">
-                <span className="truncate font-semibold">{journalTitle}</span>
-              </div>
-              {!onScienceNews && <JournalSubNav />}
-              <div />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {isDetail && (
-        <div
-          ref={stickyRef}
-          className={stickyClass}
-          style={{ transform: stickyTransform }}
-        >
-          <div className="w-full px-3 sm:px-4 md:px-6 lg:px-8">
-            <div className="h-12 flex items-center justify-between gap-4">
-              <div className="min-w-0 flex items-center gap-3">
-                <Link to="/" aria-label="Home" className="shrink-0">
-                  <img src={logoBlack} alt="JadeTimes" className="h-6 w-auto" />
+            <div className="h-[52px] flex items-center gap-8">
+              <div className="min-w-0 flex items-center gap-3 shrink-0">
+                <Link to={journalHomeLink} className="truncate font-semibold hover:text-blue-600 transition-colors">
+                  {journalTitle}
                 </Link>
-                <span className="h-5 w-px bg-slate-300" aria-hidden />
-                <span className="truncate font-semibold text-sm">{journalTitle}</span>
               </div>
               {!onScienceNews && <JournalSubNav />}
-              <SubHeaderActions />
             </div>
           </div>
         </div>
-      )}
+      )
+      }
 
+      {/* Sticky Sub Header (appears on scroll) */}
+      {
+        isDetail && (
+          <div
+            ref={stickyRef}
+            className={stickyClass}
+            style={{ transform: stickyTransform }}
+          >
+            <div className="w-full px-3 sm:px-4 md:px-6 lg:px-8">
+              <div className="h-[52px] flex items-center w-full">
+                <div className="flex items-center gap-2 md:gap-8 mr-auto min-w-0">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Link to="/" aria-label="Home" className="shrink-0">
+                      <img src={logoBlack} alt="JadeTimes" className="h-6 w-auto" />
+                    </Link>
+                    <span className="h-5 w-px bg-slate-300" aria-hidden />
+                    <Link to={journalHomeLink} className="truncate font-semibold text-sm hover:text-blue-600 transition-colors">
+                      {journalTitle}
+                    </Link>
+                  </div>
+                  {!onScienceNews && <JournalSubNav />}
+                </div>
+                <div className="shrink-0">
+                  <SubHeaderActions />
+                </div>
+              </div>
+            </div>
+          </div>
+        )
+      }
+
+      {/* About Us Mega Menu */}
       <div
         id="about-mega"
-        aria-hidden={!openMega}
+        ref={megaMenuRef}
+        aria-hidden={activeMenu !== 'mega'}
         className={
-          "fixed left-0 right-0 z-[900] transform-gpu transition-all duration-200 " +
-          (openMega
+          "fixed left-0 right-0 z-[2900] transform-gpu transition-all duration-200 " +
+          (activeMenu === 'mega'
             ? "opacity-100 translate-y-0 pointer-events-auto ease-out"
             : "opacity-0 -translate-y-3 pointer-events-none ease-in")
         }
@@ -534,7 +618,7 @@ export default function Header() {
                         {l.to.startsWith("/") ? (
                           <NavLink
                             to={l.to}
-                            onClick={() => setOpenMega(false)}
+                            onClick={() => setActiveMenu(null)}
                             className={
                               l.disabled
                                 ? "text-gray-400 pointer-events-none"
@@ -546,7 +630,7 @@ export default function Header() {
                         ) : (
                           <a
                             href={l.to}
-                            onClick={() => setOpenMega(false)}
+                            onClick={() => setActiveMenu(null)}
                             className={
                               l.disabled
                                 ? "text-gray-400 pointer-events-none"
@@ -573,11 +657,84 @@ export default function Header() {
           </div>
         </div>
       </div>
+
+      {/* About Journal SubMenu */}
       <JournalSubmenu
-        isOpen={openMenu === "about"}
-        onClose={() => setOpenMenu(null)}
+        isOpen={activeMenu === "journal-about"}
+        onClose={() => setActiveMenu(null)}
         links={ABOUT_JOURNAL_LINKS}
       />
+
+      {/* Mobile Menu Overlay */}
+      {
+        mobileMenuOpen && (
+          <div className="fixed inset-0 z-[2000] bg-white text-gray-900 overflow-y-auto">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
+              <Link to="/" onClick={() => setMobileMenuOpen(false)}>
+                <img src={logoBlack} alt="JadeTimes" className="h-8 w-auto" />
+              </Link>
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2 -mr-2 text-gray-600"
+                aria-label="Close menu"
+              >
+                <XIcon />
+              </button>
+            </div>
+            <div className="p-6 space-y-6">
+              <div className="relative">
+                <input
+                  type="text"
+                  placeholder="Search journals..."
+                  className="w-full border border-gray-300 rounded-full py-3 px-5 pl-12 bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <span className="absolute left-4 top-3.5 text-gray-400">
+                  <SearchIcon />
+                </span>
+              </div>
+
+              <nav className="flex flex-col space-y-6 text-lg font-medium">
+                {MEGA_LINKS.map((section) => (
+                  <div key={section.heading}>
+                    <div className="font-semibold text-gray-900 mb-4">{section.heading}</div>
+                    <div className="pl-4 space-y-3 border-l-2 border-gray-100">
+                      {section.links.map(l => (
+                        <Link key={l.label} to={l.to} className="block text-gray-600 hover:text-blue-600" onClick={() => setMobileMenuOpen(false)}>
+                          {l.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+
+                <Link to="/journals" onClick={() => setMobileMenuOpen(false)} className="text-gray-900 hover:text-blue-600">
+                  All journals
+                </Link>
+                <Link to="/articles" onClick={() => setMobileMenuOpen(false)} className="text-gray-900 hover:text-blue-600">
+                  All articles
+                </Link>
+                <Link to="/editorial-community" onClick={() => setMobileMenuOpen(false)} className="text-gray-900 hover:text-blue-600">
+                  Editorial Community
+                </Link>
+
+                <Link to="/login" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2 text-gray-900 hover:text-blue-600">
+                  <UserIcon /> Login
+                </Link>
+
+                <div className="pt-4">
+                  <Link
+                    to="/publishing/why-submit"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block w-full text-center bg-blue-600 text-white py-3 rounded-full font-semibold hover:bg-blue-700 transition-colors"
+                  >
+                    Submit your research
+                  </Link>
+                </div>
+              </nav>
+            </div>
+          </div>
+        )
+      }
     </>
   );
 }

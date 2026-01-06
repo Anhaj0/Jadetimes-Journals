@@ -1,10 +1,6 @@
-import React from "react";
-import SubmissionChecklist from "../../features/publishing/SubmissionChecklist";
+import React from 'react';
+import WorkInProgress from '../../components/WorkInProgress';
 
 export default function SubmissionChecklistPage() {
-  return (
-    <div className="bg-white pt-16">
-      <SubmissionChecklist />
-    </div>
-  );
+  return <WorkInProgress title="Submission Checklist" />;
 }

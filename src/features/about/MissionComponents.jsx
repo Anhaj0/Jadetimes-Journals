@@ -1,5 +1,5 @@
 import React from "react";
-import valuesWheel from "../../assets/images/values-wheel.png";
+import valuesWheel from "../../assets/images/values-wheel.webp";
 
 // --- PLACEHOLDER COMPONENTS (Since code was missing) ---
 export const TitleIntro = () => (

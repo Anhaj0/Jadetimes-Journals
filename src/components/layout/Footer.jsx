@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { FaFacebookF, FaXTwitter, FaLinkedinIn, FaInstagram, FaYoutube } from "react-icons/fa6";
+import { FaFacebookF, FaLinkedinIn, FaInstagram, FaYoutube } from "react-icons/fa6";
 
 export default function Footer() {
   return (
@@ -44,8 +44,8 @@ export default function Footer() {
 
           {/* --- Follow us --- */}
           <div>
-            <h4 className="text-lg font-semibold mb-4">Follow us</h4>
-            <div className="flex space-x-6 text-gray-600 text-xl">
+            <h4 className="text-lg font-semibold mb-6">Follow us</h4>
+            <div className="flex gap-4 sm:gap-6 text-gray-600 text-xl flex-wrap">
               <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600"><FaInstagram /></a>
               <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600"><FaYoutube /></a>
               <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600"><FaLinkedinIn /></a>
@@ -56,11 +56,11 @@ export default function Footer() {
 
         {/* Bottom section */}
         <div className="border-t mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
-          <p>&copy; 2025 Jadetimes Journals Media S.A. All rights reserved</p>
+          <p>&copy; 2025 Jadetimes International Journals LLC. All Rights Reserved</p>
           <div className="flex space-x-4 mt-4 md:mt-0">
-            <Link to="/about-us/mission" className="hover:underline">Privacy policy</Link>
+            <Link to="/privacy-policy" className="hover:underline">Privacy policy</Link>
             <span>|</span>
-            <Link to="/about-us/mission" className="hover:underline">Terms and conditions</Link>
+            <Link to="/terms-conditions" className="hover:underline">Terms and conditions</Link>
           </div>
         </div>
       </div>

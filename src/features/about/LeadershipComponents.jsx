@@ -1,5 +1,5 @@
 import React from "react";
-import PlaceholderImg from "../../assets/images/JadetimesLogoBlack.png";
+import PlaceholderImg from "../../assets/images/JadetimesLogoBlack.webp";
 
 const BioCard = ({ img, name, role, bio }) => (
   <div className="bg-white rounded-lg shadow-sm p-6 md:flex md:items-start mt-10 border border-gray-100">
@@ -19,20 +19,20 @@ export const LeadershipList = () => {
     <div className="mb-20">
       <h1 className="text-4xl font-bold text-gray-900 mb-4">Our leadership</h1>
       <p className="text-gray-600 text-lg mb-10">The team running operations day to day.</p>
-      
-      <BioCard 
-        name="Kamila Markram, PhD" 
-        role="CEO and co-founder" 
+
+      <BioCard
+        name="Kamila Markram, PhD"
+        role="CEO and co-founder"
         bio="Kamila co-founded Jadetimes Journals with the vision to make research openly available. She obtained a MSc in Psychology and an award-winning PhD in Neuroscience at the EPFL."
       />
-      <BioCard 
-        name="Julian Oei" 
-        role="President & Chief Business Officer" 
+      <BioCard
+        name="Julian Oei"
+        role="President & Chief Business Officer"
         bio="Julian joined in 2023. He is responsible for the overall strategy. Previously he spent 12 years with Holtzbrinck Publishing Group."
       />
-       <BioCard 
-        name="Giovanni Lippi" 
-        role="Chief Financial Officer" 
+      <BioCard
+        name="Giovanni Lippi"
+        role="Chief Financial Officer"
         bio="Giovanni oversees financial operations. He joined in 2009 and has held various business support roles."
       />
     </div>
@@ -44,15 +44,15 @@ export const BoardOfDirectors = () => {
     <div>
       <h1 className="text-4xl font-bold text-gray-900 mb-4">Board of directors</h1>
       <p className="text-gray-600 text-lg mb-10">Responsible for financial and governance oversight.</p>
-      
-      <BioCard 
-        name="Henry Markram, PhD" 
-        role="Co-founder, Board Chairperson" 
+
+      <BioCard
+        name="Henry Markram, PhD"
+        role="Co-founder, Board Chairperson"
         bio="Henry co-founded Jadetimes Journals. He is a professor of neuroscience at the EPFL and founder of the Blue Brain Project."
       />
-       <BioCard 
-        name="Stefan von Holtzbrinck" 
-        role="Board Member" 
+      <BioCard
+        name="Stefan von Holtzbrinck"
+        role="Board Member"
         bio="Stefan is the CEO of the Holtzbrinck Publishing Group, parent of Springer Nature and Digital Science."
       />
     </div>

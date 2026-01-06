@@ -1,6 +1,6 @@
-import React from "react";
-import { HowResearchTopicsWork } from "../../features/research/ResearchComponents";
+import React from 'react';
+import WorkInProgress from '../../components/WorkInProgress';
 
 export default function HowItWorksPage() {
-  return <HowResearchTopicsWork />;
+  return <WorkInProgress title="How Research Topics Work" />;
 }

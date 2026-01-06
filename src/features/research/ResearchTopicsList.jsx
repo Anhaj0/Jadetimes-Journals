@@ -1,7 +1,7 @@
 import React from "react";
-import opticalImg from "../../assets/images/optical.png";
-import acousticsImg from "../../assets/images/acoustics.png";
-import valuesWheel from "../../assets/images/values-wheel.png";
+import opticalImg from "../../assets/images/optical.webp";
+import acousticsImg from "../../assets/images/acoustics.webp";
+import valuesWheel from "../../assets/images/values-wheel.webp";
 
 export default function ResearchTopicsList() {
   const topics = [
@@ -22,8 +22,8 @@ export default function ResearchTopicsList() {
             </div>
           </div>
           <div className="flex-1 mt-12 lg:mt-0 grid grid-cols-2 gap-4">
-             <img src={opticalImg} alt="Optical" className="h-20 w-auto object-contain mx-auto" />
-             <img src={acousticsImg} alt="Acoustics" className="h-20 w-auto object-contain mx-auto" />
+            <img src={opticalImg} alt="Optical" className="h-20 w-auto object-contain mx-auto" />
+            <img src={acousticsImg} alt="Acoustics" className="h-20 w-auto object-contain mx-auto" />
           </div>
         </div>
       </section>

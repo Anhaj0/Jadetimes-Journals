@@ -1,6 +1,6 @@
-import React from "react";
-import { BeATopicEditor } from "../../features/research/ResearchComponents";
+import React from 'react';
+import WorkInProgress from '../../components/WorkInProgress';
 
 export default function BeEditorPage() {
-  return <BeATopicEditor />;
+  return <WorkInProgress title="Be an Editor" />;
 }

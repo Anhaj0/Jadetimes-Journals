@@ -2,13 +2,14 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 export default function JournalCard({ j }) {
+  const to = j.id === "journal-of-universal-studies" ? "/journal-of-universal-studies" : `/journals/${j.id}`;
   return (
-    <Link to={`/journals/${j.id}`} className="block group">
-      <article className="flex gap-5 py-6 border-b border-slate-200 rounded-lg transition -mx-2 px-2 group-hover:bg-slate-50">
+    <Link to={to} className="block group">
+      <article className="flex flex-row items-start gap-4 sm:gap-5 py-6 border-b border-slate-200 rounded-lg transition -mx-2 px-2 group-hover:bg-slate-50">
         <img
           src={j.image}
           alt={`${j.title} thumbnail`}
-          className="w-[140px] h-[110px] object-cover rounded-lg"
+          className="w-[120px] sm:w-[140px] flex-none h-auto rounded-lg shadow-sm object-cover self-start"
           loading="lazy"
         />
         <div className="flex-1 min-w-0">

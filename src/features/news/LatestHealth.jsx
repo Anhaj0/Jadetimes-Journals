@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import imgStatins from "../../assets/images/news_statins_sepsis.png";
-import imgMicrobial from "../../assets/images/news_microbial_map.png";
+import imgStatins from "../../assets/images/news_statins_sepsis.webp";
+import imgMicrobial from "../../assets/images/news_microbial_map.webp";
 
 const healthCardData = [
   { category: "HEALTH", date: "30 Oct 2025", title: "Scientists on ‘urgent’ quest...", image: imgMicrobial },

@@ -37,19 +37,31 @@ export default function ArticlesSection({
 
       <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {list.map((a, i) => (
-          <Link key={i} to={`/articles/${a.id || 1}`} className="block group">
-            <article className="bg-white rounded-2xl ring-1 ring-slate-200 p-6 h-full transition-shadow hover:shadow-md">
+          <div key={i} className="group flex flex-col h-full">
+            <article className="bg-white rounded-2xl ring-1 ring-slate-200 p-6 flex flex-col h-full transition-shadow hover:shadow-md">
               <div className="text-sm font-semibold tracking-wide text-slate-700">{a.tag}</div>
               <div className="text-sm text-slate-500">{a.dateLabel}</div>
-              <h3 className="mt-4 text-2xl font-semibold leading-snug group-hover:text-blue-600 transition-colors">{a.title}</h3>
-              <p className="mt-3 text-slate-600">{a.authors}</p>
-              <div className="mt-8 text-slate-600">
-                <div className="font-semibold">{a.journalTitle}</div>
-                <div className="text-sm">doi {a.doi}</div>
+
+              <h3 className="mt-4 text-2xl font-semibold leading-snug transition-colors">
+                <Link to={`/articles/${a.id || 1}`} className="group-hover:text-blue-600">
+                  {a.title}
+                </Link>
+              </h3>
+
+              <p className="mt-3 text-slate-600 mb-6 flex-grow">{a.authors}</p>
+
+              <div className="mt-auto pt-4 border-t border-slate-100">
+                <div className="mb-2">
+                  <div className="font-semibold text-sm text-slate-800">{a.journalTitle}</div>
+                  <div className="text-xs text-slate-500">doi {a.doi}</div>
+                </div>
+
+                <div className="flex items-center justify-between mt-4">
+                  <span className="text-sm text-slate-500">{a.views} views</span>
+                </div>
               </div>
-              <div className="mt-4 text-sm text-slate-500">{a.views} views</div>
             </article>
-          </Link>
+          </div>
         ))}
       </div>
     </section>

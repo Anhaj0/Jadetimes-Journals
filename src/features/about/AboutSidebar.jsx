@@ -7,7 +7,7 @@ export default function AboutSidebar() {
   const links = [
     { label: "Mission and values", to: "/about-us/mission" },
     { label: "History", to: "/about-us/history" },
-    { label: "Leadership", to: "/about-us/leadership" },
+    { label: "Editorial board", to: "/editorial-community" },
     { label: "Awards", to: "/about-us/awards" },
   ];
 

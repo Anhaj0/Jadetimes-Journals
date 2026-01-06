@@ -1,16 +1,6 @@
 import React from 'react';
-import ResearchTopicsList from '../../features/research/ResearchTopicsList';
-import { ResearchBenefits, HowResearchTopicsWork, BeATopicEditor } from '../../features/research/ResearchComponents';
+import WorkInProgress from '../../components/WorkInProgress';
 
-const ResearchLanding = () => {
-  return (
-    <div>
-      <ResearchTopicsList />
-      <ResearchBenefits />
-      <HowResearchTopicsWork />
-      <BeATopicEditor />
-    </div>
-  );
-};
-
-export default ResearchLanding;
+export default function ResearchLanding() {
+  return <WorkInProgress title="Research Landing" />;
+}

@@ -25,6 +25,10 @@ import EditorialCommunity from "./pages/EditorialCommunity";
 import Journals from "./pages/Journals";
 import JournalDetail from "./pages/journals/JournalDetail";
 import JournalAbout from "./pages/journals/JournalAbout";
+import JournalEditors from "./pages/journals/JournalEditors";
+import JournalArticles from "./pages/journals/JournalArticles";
+
+import Volume1 from "./pages/journals/Volume1";
 
 // --- PAGES: ARTICLES ---
 import Articles from "./pages/Articles";
@@ -51,6 +55,13 @@ import AuthorGuidelines from "./pages/publishing/AuthorGuidelines";
 import WhySubmitPage from "./pages/publishing/WhySubmitPage";
 import PeerReview from "./pages/publishing/PeerReview";
 import SubmissionChecklistPage from "./pages/publishing/SubmissionChecklistPage";
+import EditorialPolicies from "./pages/publishing/EditorialPolicies";
+
+import FactsPage from "./pages/publishing/FactsPage";
+import QualityPage from "./pages/publishing/QualityPage";
+import CopyrightStatementPage from "./pages/publishing/CopyrightStatementPage";
+import ResearchIntegrityPage from "./pages/publishing/ResearchIntegrityPage";
+import OpenAccessPage from "./pages/publishing/OpenAccessPage";
 
 // --- PAGES: SERVICES ---
 import InstitutionalPartners from "./pages/services/InstitutionalPartners";
@@ -127,6 +138,17 @@ export default function App() {
           </Route>
 
           {/* 2. Journals Structure */}
+          {/* Universal Studies Specific Routing */}
+          <Route path="journal-of-universal-studies">
+            <Route index element={<JournalDetail journalId="journal-of-universal-studies" />} />
+            <Route path="about-us/mission" element={<Mission />} />
+            <Route path="editors" element={<JournalEditors />} />
+            <Route path="articles" element={<JournalArticles />} />
+            <Route path="articles/:slug" element={<ArticleDetail />} />
+            <Route path="volume-1" element={<Volume1 />} />
+            <Route path="why-submit" element={<WhySubmitPage />} />
+          </Route>
+
           <Route path="journals">
             <Route index element={<Journals />} />
             <Route path=":id" element={<JournalDetail />} />
@@ -157,16 +179,19 @@ export default function App() {
           {/* 6. Publishing Section */}
           <Route path="publishing">
             <Route path="how-we-publish" element={<HowWePublish />} />
-            <Route path="open-access" element={<OpenAccess />} />
+            <Route path="open-access" element={<OpenAccessPage />} />
             <Route path="fee-policy" element={<PublishingFeesPage />} />
             <Route path="author-guidelines" element={<AuthorGuidelines />} />
-            {/* Mapping editor guidelines to author guidelines for now */}
-            <Route path="editor-guidelines" element={<AuthorGuidelines />} />
+            {/* Mapping editor guidelines to editorial policies */}
+            <Route path="editor-guidelines" element={<EditorialPolicies />} />
             <Route path="why-submit" element={<WhySubmitPage />} />
             <Route path="peer-review" element={<PeerReview />} />
             <Route path="submission-checklist" element={<SubmissionChecklistPage />} />
             <Route path="author-services" element={<WhySubmitPage />} />
-            <Route path="research-integrity" element={<HowWePublish />} />
+            <Route path="research-integrity" element={<ResearchIntegrityPage />} />
+            <Route path="facts" element={<FactsPage />} />
+            <Route path="quality" element={<QualityPage />} />
+            <Route path="copyright-statement" element={<CopyrightStatementPage />} />
           </Route>
 
           {/* 7. Services */}

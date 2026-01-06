@@ -1,18 +1,6 @@
-import React from "react";
-import PublishingFees from "../../features/publishing/PublishingFees";
-import ArticleTypes from "../../features/publishing/ArticleTypes";
-import PartnershipsProgram from "../../features/publishing/PartnershipsProgram";
+import React from 'react';
+import WorkInProgress from '../../components/WorkInProgress';
 
-const PublishingFeesPage = () => {
-  return (
-    <div className="bg-white pt-16">
-      <PublishingFees />
-      <div className="pb-10">
-        <ArticleTypes />
-      </div>
-      <PartnershipsProgram />
-    </div>
-  );
-};
-
-export default PublishingFeesPage;
+export default function PublishingFeesPage() {
+  return <WorkInProgress title="Publishing Fees" />;
+}
